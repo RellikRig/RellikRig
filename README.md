@@ -7,7 +7,7 @@
 Multi-GPU support • Live Auto Tune • Per-card pools and stats • Idle-aware mining • System tray controls  
 **0% developer fee** when mining on the official Rellik Pool
 
-[Download v1.51](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.51) · [Install commands](#download-and-quick-start) · [Earlier v1.41 release](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.41) · [Changelog](CHANGELOG.md) · [Pool Dashboard](https://pearl.rellik.dev)
+[Download v1.51](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.51) · [Install commands](#download-and-quick-start) · [Earlier v1.41 release](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.41) · [Changelog](CHANGELOG.md) · [Pool Dashboard](https://rellik.dev)
 
 ---
 
