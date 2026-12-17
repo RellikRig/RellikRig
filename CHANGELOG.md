@@ -1,13 +1,15 @@
-## RellikRig v1.52 · Linux Desktop and Headless LAN r37, Windows r33
+## RellikRig v1.52 · Linux Desktop and Headless LAN r38, Windows r38
 
-[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r37-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-37_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-37_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
+[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r38-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r38-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-38_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-38_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
 
-### Linux r37
+### Windows and Linux r38
+
+- The dashboard service checks Pearl and QTC once a minute, even with the browser closed. It keeps up to 600 readings per metric in memory for up to 24 hours. Restarting the service clears this history. Pearl network hashrate and difficulty change with each new block.
 
 - Select a saved benchmark to see hashrate, power, efficiency and temperature for that GPU. Choose a time window to return to rolling history.
 - New benchmarks save measured samples even when continuous history is off. Older results without a timeline show recorded minimum, average and maximum values when available.
 - NEB remembers the last profile selected for each GPU. AutoTune now distinguishes fixed-job screening from verification with live pool shares.
-- Windows remains on r33. These dashboard changes are available on Linux Desktop and Headless LAN.
+- Windows Setup includes the benchmark and per-GPU profile updates. Upgrading from Windows r33 keeps your settings and refreshes your desktop and Start menu shortcuts.
 
 ### What changed in v1.52
 
@@ -33,7 +35,7 @@ If a previous build only offers **Download update**, use the verified installer 
   script=$(mktemp)
   trap 'rm -f -- "$script"' EXIT
   curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.52/install-linux.sh -o "$script"
-  echo "b1998a815b1e99e0afc37aa673e9f7cd70c73b83a4dbdcbabca255a2d04d69d3  $script" | sha256sum -c -
+  echo "10bf0b202b85ddbfdde7c5094a293b25a31a8317b203ab8afe484f835d5ab1c0  $script" | sha256sum -c -
   bash "$script"
 )
 ```
@@ -46,7 +48,7 @@ Managed upgrades keep your settings. Review the pool and wallet before starting.
 
 NEB has a 0% developer fee on RellikPool and a 2% time-based developer fee on other pools. Pool fees are separate. Earnings are estimates.
 
-Linux Desktop r37 passed isolated tests for fresh installs, upgrades, repeated launches, rollback and downgrade protection. Headless LAN passed isolated installation and upgrade checks, including a direct upgrade from r35 that preserved settings and verified the benchmark chart API. Windows Setup, upgrades and dashboard checks passed under Wine. Six NEB scanner pairs matched across 469 CUDA code sections. Dispatch checks used simulated devices. Native Windows GPU and sensor coverage, live pool stability on the final packages and external Pearl pool testing remain limited. Windows NOCK merge mining is unavailable.
+Linux Desktop r38 passed isolated tests for fresh installs, upgrades, repeated launches, rollback and downgrade protection. Headless LAN passed isolated installation and upgrade checks, including a direct upgrade from r35 that preserved settings and verified the benchmark chart API. Windows Setup, upgrade from r33, reinstall, shortcuts, telemetry and dashboard checks passed under Wine. Six NEB scanner pairs matched across 469 CUDA code sections. All 21 NEB CPU scanner exports matched. Dispatch checks used simulated devices. Native Windows GPU and sensor coverage, live pool stability on the final packages and external Pearl pool testing remain limited. Windows NOCK merge mining is unavailable.
 
 ---
 

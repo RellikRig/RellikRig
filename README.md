@@ -4,7 +4,7 @@
 
 RellikRig is a desktop and remote mining application built for everyday PCs and dedicated multi-GPU rigs. Choose your coin, choose the devices you want to mine with, and let RellikRig help you manage performance, power and pool connections.
 
-**Latest release: [RellikRig v1.52](https://github.com/RellikRig/RellikRig/releases/tag/v1.52) — Windows r33 and Linux Desktop / Headless LAN r37**
+**Latest release: [RellikRig v1.52](https://github.com/RellikRig/RellikRig/releases/tag/v1.52) — Windows r38 and Linux Desktop / Headless LAN r38**
 
 [Download](https://github.com/RellikRig/RellikRig/releases/tag/v1.52) · [Install or update](#download-and-quick-start) · [What's new](#whats-new-in-v152) · [Release notes](CHANGELOG.md) · [Rellik.dev](https://rellik.dev)
 
@@ -89,7 +89,11 @@ GPU tuning requires supported hardware and driver controls, plus administrator a
 
 ## Benchmarks, earnings and pool stats
 
-**Linux r37** remembers the selected NEB profile for each GPU. Select a saved benchmark to view that GPU’s charts. New benchmarks save measurements even when continuous history is off. Older results without a timeline show recorded minimum, average and maximum values when available. Choose a time window to return to rolling history.
+**Windows and Linux r38**
+
+The dashboard service checks Pearl and QTC once a minute, even with the browser closed. It keeps up to 600 readings per metric in memory for up to 24 hours. Restarting the service clears this history. Pearl network hashrate and difficulty change with each new block.
+
+RellikRig remembers the selected NEB profile for each GPU. Select a saved benchmark to view that GPU’s charts. New benchmarks save measurements even when continuous history is off. Older results without a timeline show recorded minimum, average and maximum values when available. Choose a time window to return to rolling history.
 
 Compare real mining measurements instead of guessing from a single hashrate reading.
 
@@ -108,10 +112,10 @@ Download compiled packages from the [official v1.52 release](https://github.com/
 
 | Platform | Download |
 |---|---|
-| Windows x64 | [Windows Setup (.exe)](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) |
-| Linux Desktop x86-64 | [AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r37-x86_64.AppImage) |
-| Ubuntu / compatible Debian desktop amd64 | [Desktop Setup (.deb)](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-37_amd64.deb) |
-| Ubuntu / compatible Debian server amd64 | [Headless LAN (.deb)](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-37_amd64.deb) |
+| Windows x64 | [Windows Setup (.exe)](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r38-x64-Setup.exe) |
+| Linux Desktop x86-64 | [AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r38-x86_64.AppImage) |
+| Ubuntu / compatible Debian desktop amd64 | [Desktop Setup (.deb)](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-38_amd64.deb) |
+| Ubuntu / compatible Debian server amd64 | [Headless LAN (.deb)](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-38_amd64.deb) |
 | Verification | [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt) |
 
 Linux requires **glibc 2.38 or newer**, systemd and a working NVIDIA driver for GPU mining and tuning. Ubuntu 24.04 or newer is a suitable starting point for the headless package. Available tuning and telemetry vary by GPU and driver. No new macOS package is included in v1.52.
@@ -123,10 +127,10 @@ Close RellikRig from the system tray before updating. Download Windows Setup, ve
 To download, check and launch it using PowerShell:
 
 ```powershell
-$file = 'RellikRig-Windows-1.52-r33-x64-Setup.exe'
-Invoke-WebRequest -Uri 'https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe' -OutFile $file -ErrorAction Stop
+$file = 'RellikRig-Windows-1.52-r38-x64-Setup.exe'
+Invoke-WebRequest -Uri 'https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r38-x64-Setup.exe' -OutFile $file -ErrorAction Stop
 $hash = (Get-FileHash -Path $file -Algorithm SHA256 -ErrorAction Stop).Hash
-if ($hash -ne 'e5dce4bb536d6b18ac364472d1904e6fbe18af96dcf818431def02ea58c626cc') {
+if ($hash -ne 'af9f8175b5b8f03600dca539c25cbca9cdc2a3bd9ec75d284c714a542c95e94e') {
     throw 'RellikRig installer checksum mismatch'
 }
 Start-Process -FilePath (Join-Path $PWD.Path $file) -Wait
@@ -146,14 +150,14 @@ Run the following as your normal rig user. The official installer detects an ins
   script=$(mktemp)
   trap 'rm -f -- "$script"' EXIT
   curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.52/install-linux.sh -o "$script"
-  echo "b1998a815b1e99e0afc37aa673e9f7cd70c73b83a4dbdcbabca255a2d04d69d3  $script" | sha256sum -c -
+  echo "10bf0b202b85ddbfdde7c5094a293b25a31a8317b203ab8afe484f835d5ab1c0  $script" | sha256sum -c -
   bash "$script"
 )
 ```
 
 To choose an edition explicitly, replace the last command inside the block with `bash "$script" desktop` or `bash "$script" headless`. For the optional Linux desktop tuning helper, use `bash "$script" desktop --with-tuning`.
 
-You can also download and verify the AppImage manually, make it executable and launch it as your desktop user. For the verified Desktop Setup DEB, use `sudo apt install ./rellikrig-desktop-setup_1.52-37_amd64.deb`, then open **RellikRig Setup** from the application menu.
+You can also download and verify the AppImage manually, make it executable and launch it as your desktop user. For the verified Desktop Setup DEB, use `sudo apt install ./rellikrig-desktop-setup_1.52-38_amd64.deb`, then open **RellikRig Setup** from the application menu.
 
 ### Remote Ubuntu/Debian setup over SSH
 
@@ -223,7 +227,7 @@ NOCK availability depends on compatible pool work. Mining may fall back to Pearl
 ## Compatibility, testing and known limitations
 
 - The public v1.52 CUDA packages cover RTX 20, 30, 40 and 50 series with optimized paths for selected cards and fallback paths for other supported models. This is architecture coverage; individual card and driver combinations still need qualification.
-- Linux r37 fresh installs, upgrades, repeated launches, rollback and downgrade protection were checked in isolated environments. Headless LAN installation and upgrades passed isolated checks. Windows installer, upgrade, dashboard and runtime checks included Wine and simulated device tests. Native Windows GPU and sensor coverage, final-package live stability and external Pearl pool testing remain limited.
+- Linux r38 fresh installs, upgrades, repeated launches, rollback and downgrade protection were checked in isolated environments. Headless LAN installation and upgrades passed isolated checks. Windows installer, upgrade, dashboard and runtime checks included Wine and simulated device tests. Native Windows GPU and sensor coverage, final-package live stability and external Pearl pool testing remain limited.
 - CPU temperature and power readings depend on available sensors. Where supported, CPU thermal protection can pause work when the processor gets too hot. On Windows, a compatible local HWiNFO sensor feed can provide readings; confirm that temperature is displayed before relying on a cutoff.
 - GPU tuning depends on the card and driver. Use stock settings if needed. QTC uses current GPU clocks. After an engine change, saved NEB profiles may require revalidation.
 - Pool-side stale shares are possible during job changes or network delays. NOCK remains beta and is not available on Windows.
