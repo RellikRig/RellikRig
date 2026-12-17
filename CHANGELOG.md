@@ -1,8 +1,15 @@
-## RellikRig v1.52 · Linux Desktop and Headless LAN r35, Windows r33
+## RellikRig v1.52 · Linux Desktop and Headless LAN r37, Windows r33
 
-[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r35-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-35_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-35_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
+[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r37-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-37_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-37_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
 
-### What changed
+### Linux r37
+
+- Select a saved benchmark to see hashrate, power, efficiency and temperature for that GPU. Choose a time window to return to rolling history.
+- New benchmarks save measured samples even when continuous history is off. Older results without a timeline show recorded minimum, average and maximum values when available.
+- NEB remembers the last profile selected for each GPU. AutoTune now distinguishes fixed-job screening from verification with live pool shares.
+- Windows remains on r33. These dashboard changes are available on Linux Desktop and Headless LAN.
+
+### What changed in v1.52
 
 - New installs open the wallet settings for NEB on RellikPool. Configured rigs open the dashboard. The R logo toggles the sidebar.
 - The dashboard uses live hashrate for NEB earnings estimates. Select a saved benchmark to compare its estimate. Stats shows pool workers, block maturity and recorded payouts.
@@ -14,7 +21,7 @@
 
 **Windows** · Close RellikRig from the tray, then run the x64 Setup above. Setup replaces managed files and preserves settings. The installer is unsigned. Verify the download against the checksum list before running it.
 
-**Linux r35 · December 17** — Choose **Install and restart** on a managed installation to download, verify and install the update. Expect a brief mining interruption during restart. Desktop supports a short tray startup delay and reloads the dashboard after a confirmed restart. Headless LAN includes the updated dashboard.
+**Managed Linux installations** — Choose **Install and restart** on a managed installation to download, verify and install the update. Expect a brief mining interruption during restart. Desktop supports a short tray startup delay and reloads the dashboard after a confirmed restart. Headless LAN includes the updated dashboard.
 
 If a previous build only offers **Download update**, use the verified installer below once. For manual Desktop upgrades, exit the tray first and mark the AppImage executable. Reopening the same build from the AppImage or Desktop Setup opens the dashboard in its own Chrome or Chromium window when available.
 
@@ -26,7 +33,7 @@ If a previous build only offers **Download update**, use the verified installer 
   script=$(mktemp)
   trap 'rm -f -- "$script"' EXIT
   curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.52/install-linux.sh -o "$script"
-  echo "33a03260841bcbc4637b1bd082749722672cea141af1fce341e9601b711bd638  $script" | sha256sum -c -
+  echo "b1998a815b1e99e0afc37aa673e9f7cd70c73b83a4dbdcbabca255a2d04d69d3  $script" | sha256sum -c -
   bash "$script"
 )
 ```
@@ -39,7 +46,7 @@ Managed upgrades keep your settings. Review the pool and wallet before starting.
 
 NEB has a 0% developer fee on RellikPool and a 2% time-based developer fee on other pools. Pool fees are separate. Earnings are estimates.
 
-Linux Desktop r35 passed isolated tests for fresh installs, upgrades from v1.51 and v1.52 r31, repeated launches, rollback and downgrade protection. The tray was tested on a live Linux rig. Headless LAN passed isolated installation and upgrade checks. Windows Setup, upgrades and dashboard checks passed under Wine. Six NEB scanner pairs matched across 469 CUDA code sections. Dispatch checks used simulated devices. Native Windows GPU and sensor coverage, live pool stability on the final packages and external Pearl pool testing remain limited. Windows NOCK merge mining is unavailable.
+Linux Desktop r37 passed isolated tests for fresh installs, upgrades, repeated launches, rollback and downgrade protection. Headless LAN passed isolated installation and upgrade checks, including a direct upgrade from r35 that preserved settings and verified the benchmark chart API. Windows Setup, upgrades and dashboard checks passed under Wine. Six NEB scanner pairs matched across 469 CUDA code sections. Dispatch checks used simulated devices. Native Windows GPU and sensor coverage, live pool stability on the final packages and external Pearl pool testing remain limited. Windows NOCK merge mining is unavailable.
 
 ---
 
