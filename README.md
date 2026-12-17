@@ -100,9 +100,11 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 
 ### Download and quick start
 
-[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r31-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-31_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-31_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
+[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r34-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-34_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-31_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
 
 **Windows** · Close RellikRig from the tray, then run the x64 Setup above. Setup replaces managed files and preserves settings. The installer is unsigned. Verify the download against the checksum list before running it.
+
+**Linux Desktop r34 · December 17** — The AppImage and Desktop Setup reopen an existing installation of this build. The launcher uses a separate Chrome or Chromium window when available and falls back to your desktop browser. For a manual upgrade from a different build, choose **Exit** in the tray first. That stops mining. Mark the AppImage executable before opening it.
 
 **Linux** · Run this block as your normal rig user on x86-64 Linux with systemd, glibc 2.38 or newer and a working NVIDIA driver. Headless LAN requires a Debian-based system with apt. The installer selects the existing edition first and checks the package hash before installation.
 
@@ -112,7 +114,7 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
   script=$(mktemp)
   trap 'rm -f -- "$script"' EXIT
   curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.52/install-linux.sh -o "$script"
-  echo "2cceb1943c597c9ffba68331d1e37394383c0251fd5e3bc3db4eaa2a0e36d410  $script" | sha256sum -c -
+  echo "b36d70b1607029edc8adda52d3774825668681b100e99c2ea15a2a2a6096a2d7  $script" | sha256sum -c -
   bash "$script"
 )
 ```
