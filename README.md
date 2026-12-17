@@ -2,12 +2,12 @@
 
 **Mining for everyday PCs and multi-GPU rigs, with desktop controls and a web dashboard.** Choose which cards mine, see how each one is doing, and use idle-aware mining to make room for gaming and normal PC use.
 
-**v1.51 for Windows and Linux** adds NEB GPU + CPU and QTC (Quantus) mining alongside Pearl + NOCK merge mining. It includes the new web GUI, per-GPU AutoTune and pools, a startup fix, and headless installation over SSH. The earlier Apple Silicon preview remains available.
+**v1.52 for Windows and Linux** adds NEB fixed-job AutoTune replay, wallet stats, live earnings estimates, configurable starting difficulty and updated CUDA support. New rigs start with NEB on RellikPool. Windows NOCK merge mining is unavailable.
 
 Multi-GPU support • Live Auto Tune • Per-card pools and stats • Idle-aware mining • System tray controls  
 **0% developer fee** when mining on the official Rellik Pool
 
-[Download v1.51](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.51) · [Install commands](#download-and-quick-start) · [Earlier v1.41 release](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.41) · [Changelog](CHANGELOG.md) · [Pool Dashboard](https://rellik.dev)
+[Download v1.52](https://github.com/RellikRig/RellikRig/releases/tag/v1.52) · [Install or update](#download-and-quick-start) · [Release notes](CHANGELOG.md)
 
 ---
 
@@ -38,7 +38,7 @@ Multi-GPU support • Live Auto Tune • Per-card pools and stats • Idle-aware
 
 - **Different pools for different GPUs:** Send supported cards to different Pearl pools at the same time, or use one pool for the whole rig.
 - **Pool choices stay with the card:** Your assignments follow the GPU even if the system lists your cards in a different order.
-- **Clearer GPU cards:** Check each card’s speed, accepted shares, temperature, power, and efficiency. Expand a card for clocks, fan speed, load, and memory use.
+- **Clearer GPU cards:** Check each card’s speed, accepted shares, temperature, power, and efficiency. The cards show clocks, fan speed, load, and memory use.
 
 Split your rig between compatible Pearl pools to suit how you want to mine. NOCK availability still depends on the selected pool and the work it provides.
 
@@ -100,88 +100,39 @@ Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts,
 
 ### Download and quick start
 
-**Current release: [RellikRig v1.51](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.51)**
+[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r31-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-31_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-31_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
 
-[Linux AppImage](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage) · [Headless Ubuntu/Debian .deb](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/rellikrig-headless-lan_1.51-39_amd64.deb) · [Windows installer](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Windows-1.51-r36-x64-Setup.exe) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt)
+**Windows** · Close RellikRig from the tray, then run the x64 Setup above. Setup replaces managed files and preserves settings. The installer is unsigned. Verify the download against the checksum list before running it.
 
-#### Clone the GitHub repository
+**Linux** · Run this block as your normal rig user on x86-64 Linux with systemd, glibc 2.38 or newer and a working NVIDIA driver. Headless LAN requires a Debian-based system with apt. The installer selects the existing edition first and checks the package hash before installation.
 
-The public Git repository contains documentation and screenshots, not the compiled miner. Cloning is optional; use the installers below to run RellikRig.
-
-```sh
-git clone --depth 1 https://github.com/RellikRig/RellikRig-Pearl.git
-cd RellikRig-Pearl
+```bash
+(
+  set -eu
+  script=$(mktemp)
+  trap 'rm -f -- "$script"' EXIT
+  curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.52/install-linux.sh -o "$script"
+  echo "2cceb1943c597c9ffba68331d1e37394383c0251fd5e3bc3db4eaa2a0e36d410  $script" | sha256sum -c -
+  bash "$script"
+)
 ```
 
-#### Linux desktop: AppImage (x86-64)
+On a fresh machine the script chooses Desktop in a graphical session and Headless LAN otherwise. To choose explicitly, use `bash "$script" desktop` or `bash "$script" headless` on the last command line. Follow the setup prompts for a new headless rig. Run `rellikrig-cli setup-code` as the rig account if the dashboard requests a code.
 
-Requires glibc 2.38 or newer and a working NVIDIA driver. Run as your normal user. The last line verifies the download before making it executable and opening it.
+Managed upgrades keep your settings. Review the pool and wallet before starting. If saved NEB clocks are skipped after an engine change, rerun AutoTune on that GPU.
 
-```sh
-curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage
-curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt
-grep -F '  RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage' SHA256SUMS.txt | sha256sum -c - &&
-  chmod +x RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage &&
-  ./RellikRig-Desktop-Linux-1.51-r39-x86_64.AppImage
-```
+#### Headless dashboard
 
-#### Windows: installer (x64)
+If the service is already active, skip the setup command. On a new installation that asks for a LAN address, run the following as the rig user.
 
-Download and open the Windows installer from the link above, or run this in PowerShell. It checks the download before launching Setup.
-
-```powershell
-$file = 'RellikRig-Windows-1.51-r36-x64-Setup.exe'
-Invoke-WebRequest -Uri 'https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/RellikRig-Windows-1.51-r36-x64-Setup.exe' -OutFile $file -ErrorAction Stop
-$sha = (Get-FileHash -Path $file -Algorithm SHA256 -ErrorAction Stop).Hash
-if ($sha -ne 'e6c887ea85af65028834f1feec72924930dc5ebe278513f2248a32c71fe1baa4') { throw 'RellikRig installer checksum mismatch' }
-Start-Process -FilePath (Join-Path $PWD.Path $file) -Wait
-```
-
-After opening the app, go to **Settings → Pool**, select NEB, QTC, or Pearl, and enter your own wallet address for that coin. To merge-mine Pearl + NOCK, configure NOCK under **Settings → Merge Mining**. Select your GPUs, save, and click **Start miner**.
-
-### Headless Ubuntu installation
-
-Install the v1.51 `.deb` on an amd64 Ubuntu 24.04+ server (or compatible Debian-based system with systemd and glibc 2.38+). No desktop, VNC, or Git clone is required.
-
-**1. From your PC, connect over SSH.** Replace `rig` and `192.168.1.50` throughout with the rig’s actual Ubuntu username and private LAN IP.
-
-```sh
-ssh rig@192.168.1.50
-```
-
-If SSH isn’t set up yet, run `sudo apt update && sudo apt install openssh-server` and `sudo systemctl enable --now ssh` at the rig’s console first. Use `hostname -I` to find its LAN IP.
-
-**2. In the SSH session, check the driver, download, verify, and install.** `nvidia-smi` should list your GPUs before you proceed. The package normally picks up your rig account and LAN IP, then starts the dashboard on HTTPS port 443.
-
-```sh
-nvidia-smi
-sudo apt update
-sudo apt install -y curl
-curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/rellikrig-headless-lan_1.51-39_amd64.deb
-curl -fLO https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.51/SHA256SUMS.txt
-grep -F '  rellikrig-headless-lan_1.51-39_amd64.deb' SHA256SUMS.txt | sha256sum -c - &&
-  sudo apt install ./rellikrig-headless-lan_1.51-39_amd64.deb
-systemctl is-active rellikrig-headless.service
-```
-
-If the service is already active, skip setup. Run the following only when a **fresh install** asks for an account or LAN address. Run it in the Ubuntu SSH session as the normal Linux user who should own the service, not as root. `id -un` shows the account the command will use.
-
-```sh
-id -un
+```bash
 hostname -I
 printf 'Rig LAN IP: '
 IFS= read -r RIG_IP
 sudo rellikrig-headless-lan-setup --user "$(id -un)" --bind "$RIG_IP" --password-in-browser
 ```
 
-For an existing custom service, check the installed package and which program systemd actually starts before using its upgrade procedure. These checks do not restart it:
-
-```sh
-dpkg-query -W rellikrig-headless-lan
-systemctl show rellikrig-headless.service -p User -p ExecStart -p FragmentPath -p DropInPaths
-```
-
-**3. Open the dashboard.** If the dashboard asks for a first-time setup code, run `rellikrig-cli setup-code` as the service account on the rig. Open `https://<rig-LAN-IP>` in a browser on the same LAN. Verify the installer’s certificate fingerprint before trusting the rig’s local certificate. Enter the setup code and create a password, then configure your wallet and pool and start mining. No router port forwarding is needed.
+Open the HTTPS address printed during setup on the same LAN. Check the displayed certificate fingerprint before trusting it. Enter the one-time code and set a dashboard password. Keep the dashboard off the public internet.
 
 #### Headless dashboard preview
 
@@ -193,7 +144,7 @@ These screenshots are from v1.41 Beta. The miner continues running when you clos
 
 ![Headless benchmark history with the selected profile’s saved clock settings](docs/media/headless-benchmarks.jpg)
 
-[v1.51 release notes](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.51) · [Earlier v1.41 headless install guide](headless-web/INSTALL-UBUNTU.md)
+[v1.51 release notes](https://github.com/RellikRig/RellikRig/releases/tag/v1.51) · [Earlier v1.41 headless install guide](headless-web/INSTALL-UBUNTU.md)
 
 <details>
 <summary><strong>Earlier Windows, Linux, and macOS downloads</strong></summary>
@@ -202,18 +153,22 @@ These are earlier, separate releases. Windows, Linux, and macOS support differs 
 
 | Platform | Earlier download | Version |
 |---|---|---|
-| Windows x64 | [Portable EXE](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.23b-rc/RellikRig-Windows-1.23b-RC.exe) | v1.23b RC |
-| Linux x86-64 | [AppImage](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.23b-rc/RellikRig-1.23b-x86_64.AppImage) | v1.23b |
-| Ubuntu amd64 | [DEB package](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.23b-rc/rellikrig_1.23b_amd64.deb) | v1.23b |
-| macOS Apple Silicon | [Earlier preview assets](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.23a-rc1#assets) | v1.23a RC1 |
+| Windows x64 | [Portable EXE](https://github.com/RellikRig/RellikRig/releases/download/v1.23b-rc/RellikRig-Windows-1.23b-RC.exe) | v1.23b RC |
+| Linux x86-64 | [AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.23b-rc/RellikRig-1.23b-x86_64.AppImage) | v1.23b |
+| Ubuntu amd64 | [DEB package](https://github.com/RellikRig/RellikRig/releases/download/v1.23b-rc/rellikrig_1.23b_amd64.deb) | v1.23b |
+| macOS Apple Silicon | [Earlier preview assets](https://github.com/RellikRig/RellikRig/releases/tag/v1.23a-rc1#assets) | v1.23a RC1 |
 
-Use the checksum list for the exact release: [v1.23b SHA256SUMS](https://github.com/RellikRig/RellikRig-Pearl/releases/download/v1.23b-rc/SHA256SUMS) or the [v1.23a RC1 assets](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.23a-rc1#assets). [v1.22 downloads](https://github.com/RellikRig/RellikRig-Pearl/releases/tag/v1.22) also remain available.
+Use the checksum list for the exact release: [v1.23b SHA256SUMS](https://github.com/RellikRig/RellikRig/releases/download/v1.23b-rc/SHA256SUMS) or the [v1.23a RC1 assets](https://github.com/RellikRig/RellikRig/releases/tag/v1.23a-rc1#assets). [v1.22 downloads](https://github.com/RellikRig/RellikRig/releases/tag/v1.22) also remain available.
 
 </details>
 
 ---
 
 ### Hardware and testing
+
+Linux desktop and headless upgrade checks passed in isolated environments. Windows Setup, upgrades and dashboard checks passed under Wine. Six NEB scanner pairs matched across 469 CUDA code sections. Dispatch checks used simulated devices. Native Windows GPU and sensor coverage, live pool stability on the final packages and external Pearl pool testing remain limited. Windows NOCK merge mining is unavailable.
+
+#### Earlier hardware results
 
 The v1.4 beta release describes Linux Auto Tune support for **GeForce RTX 20, 30, 40, and 50 series**. Available tuning controls depend on the individual GPU and driver.
 
@@ -280,11 +235,11 @@ NOCK remains in **beta**. Mining can fall back to Pearl only, and NOCK statistic
 | Rellik Pool | **0%** |
 | Other pools | **2%** |
 
-Pool fees are separate. The official Rellik Pool currently charges **1%**. With per-GPU pools, the developer fee follows the pool each card uses.
+Pool fees are separate. For NEB, the developer fee is based on active mining time. With per-GPU pools, the developer fee follows the pool each card uses.
 
 ---
 
-### NOCK Merge Mining (Beta)
+### NOCK Merge Mining (Beta, supported Linux configurations only)
 
 1. Open **Settings → Merge Mining**.
 2. Enable **Pearl + NOCK**.
@@ -299,7 +254,7 @@ The dashboard shows which GPUs have NOCK jobs. Local shared work may be shown in
 
 ### Important Notes
 
-- **v1.51 includes Linux and Windows downloads.** No new macOS package is included.
+- **v1.52 includes Linux and Windows downloads.** No new macOS package is included.
 - **Auto Tune changes GPU clocks.** Stability checks can catch failed settings, but some driver failures still need a reboot. Recovery is not guaranteed.
 - **Use your own receiving addresses.** Review saved wallet and pool settings before starting.
 - **Use a recent NVIDIA driver** and the tuning controls supported by your card.

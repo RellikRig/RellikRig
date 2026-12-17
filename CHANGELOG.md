@@ -1,3 +1,44 @@
+## RellikRig v1.52 · Windows r33 and Linux r31
+
+[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r31-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-31_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-31_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
+
+### What changed
+
+- New installs open the wallet settings for NEB on RellikPool. Configured rigs open the dashboard. The R logo toggles the sidebar.
+- The dashboard uses live hashrate for NEB earnings estimates. Select a saved benchmark to compare its estimate. Stats shows pool workers, block maturity and recorded payouts.
+- NEB adds fixed-job AutoTune replay, pool rotation improvements and configurable starting difficulty. Defaults are 500,000,000 for GPU and 1,000 for independent CPU workers. The pool can adjust difficulty.
+- The CUDA packages cover RTX 20 through 50 series with tuned paths for selected cards and fallback paths for other supported models. Windows fixes cached pair selection, short CPU scan timing and GPU ownership reporting.
+- On Windows, Setup refreshes Desktop and Start menu shortcuts. Linux Desktop creates application menu and desktop shortcuts where enabled.
+
+### Install or update
+
+**Windows** · Close RellikRig from the tray, then run the x64 Setup above. Setup replaces managed files and preserves settings. The installer is unsigned. Verify the download against the checksum list before running it.
+
+**Linux** · Run this block as your normal rig user on x86-64 Linux with systemd, glibc 2.38 or newer and a working NVIDIA driver. Headless LAN requires a Debian-based system with apt. The installer selects the existing edition first and checks the package hash before installation.
+
+```bash
+(
+  set -eu
+  script=$(mktemp)
+  trap 'rm -f -- "$script"' EXIT
+  curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.52/install-linux.sh -o "$script"
+  echo "2cceb1943c597c9ffba68331d1e37394383c0251fd5e3bc3db4eaa2a0e36d410  $script" | sha256sum -c -
+  bash "$script"
+)
+```
+
+On a fresh machine the script chooses Desktop in a graphical session and Headless LAN otherwise. To choose explicitly, use `bash "$script" desktop` or `bash "$script" headless` on the last command line. Follow the setup prompts for a new headless rig. Run `rellikrig-cli setup-code` as the rig account if the dashboard requests a code.
+
+Managed upgrades keep your settings. Review the pool and wallet before starting. If saved NEB clocks are skipped after an engine change, rerun AutoTune on that GPU.
+
+### Fees and verification
+
+NEB has a 0% developer fee on RellikPool and a 2% time-based developer fee on other pools. Pool fees are separate. Earnings are estimates.
+
+Linux desktop and headless upgrade checks passed in isolated environments. Windows Setup, upgrades and dashboard checks passed under Wine. Six NEB scanner pairs matched across 469 CUDA code sections. Dispatch checks used simulated devices. Native Windows GPU and sensor coverage, live pool stability on the final packages and external Pearl pool testing remain limited. Windows NOCK merge mining is unavailable.
+
+---
+
 # v1.41 Beta — Headless RC3
 
 - Compiled headless backend and native Ubuntu installer, with proprietary application source excluded from the download.
