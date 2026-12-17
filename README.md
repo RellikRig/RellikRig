@@ -1,114 +1,142 @@
 # RellikRig
 
-**Mining for everyday PCs and multi-GPU rigs, with desktop controls and a web dashboard.** Choose which cards mine, see how each one is doing, and use idle-aware mining to make room for gaming and normal PC use.
+**Mine smarter. Game when you want. Manage every card from one dashboard.**
 
-**v1.52 for Windows and Linux** adds NEB fixed-job AutoTune replay, wallet stats, live earnings estimates, configurable starting difficulty and updated CUDA support. New rigs start with NEB on RellikPool. Windows NOCK merge mining is unavailable.
+RellikRig is a desktop and remote mining application built for everyday PCs and dedicated multi-GPU rigs. Choose your coin, choose the devices you want to mine with, and let RellikRig help you manage performance, power and pool connections.
 
-Multi-GPU support • Live Auto Tune • Per-card pools and stats • Idle-aware mining • System tray controls  
-**0% developer fee** when mining on the official Rellik Pool
+**Latest release: [RellikRig v1.52](https://github.com/RellikRig/RellikRig/releases/tag/v1.52) — Windows r33 and Linux Desktop / Headless LAN r35**
 
-[Download v1.52](https://github.com/RellikRig/RellikRig/releases/tag/v1.52) · [Install or update](#download-and-quick-start) · [Release notes](CHANGELOG.md)
+[Download](https://github.com/RellikRig/RellikRig/releases/tag/v1.52) · [Install or update](#download-and-quick-start) · [What's new](#whats-new-in-v152) · [Release notes](CHANGELOG.md) · [Rellik.dev](https://rellik.dev)
 
----
+**0% developer fee for NEB and Pearl on the official Rellik Pool.** Pool fees are separate.
 
-### Follow for Updates
+![RellikRig v1.52 dashboard showing NEB CPU and GPU mining, earnings estimates, device statistics and live console](docs/media/v1.52/Dashboard.webp)
 
-- **X / Twitter:** [@rellikdev](https://x.com/rellikdev)
-- **TikTok:** [@rellik.dev](https://www.tiktok.com/@rellik.dev)
-- **Reddit:** [u/RellikDev](https://www.reddit.com/u/RellikDev)
-- **Email Support:** [rellikdev@gmail.com](mailto:rellikdev@gmail.com)
+*Example mining session. Hashrate, power and earnings shown in screenshots are observations or estimates, not guaranteed results.*
 
----
+## What's new in v1.52
 
-### See RellikRig in action
+- **Better NEB mining:** Mine with supported NVIDIA GPUs, your CPU, or both. Updated mining paths cover RTX 20 through 50 series, with tuning for selected cards.
+- **Pool Rotation:** Move between two compatible pools using a timer, job count, NEB model changes or supported Pearl matrix changes.
+- **Smarter AutoTune:** Compare GPU settings using the same recorded NEB workload, then check the selected profiles against live pool work.
+- **Live earnings and wallet stats:** See estimated NEB and USD earnings from your live hashrate, compare saved benchmarks, and view pool workers, block maturity and recorded payouts.
+- **Cleaner dashboard:** More compact CPU and GPU cards, a resizable console, clearer device readings, refreshed network charts and a collapsible sidebar.
+- **Improved first run and startup:** Fresh installs open the wallet settings with NEB and RellikPool selected. Configured rigs open directly on the dashboard. Desktop shortcuts and startup controls are available.
+- **Improved connection handling:** Better recovery from changing or missing work, with pool switching coordinated around tuning, benchmarks and pending shares.
+- **Linux app updates:** Install and restart from the dashboard, with a short tray startup delay and improved dashboard reopening.
+- **Configurable NEB difficulty:** GPU and independent CPU workers have their own starting-difficulty settings; pools may adjust these after connecting.
 
-![RellikRig dashboard showing Pearl and NOCK session stats for an RTX 5080 and two RTX 3070 GPUs](docs/media/Multipooldashboard.jpg)
+See the [v1.52 release notes](https://github.com/RellikRig/RellikRig/releases/tag/v1.52) for the complete release details and current downloads.
 
-![RellikRig per-GPU pool settings](docs/media/Multipool.jpg)
+## Supported coins
 
-![RellikRig GPU tuning settings with saved Fastest, Balanced, and Efficient profiles](docs/media/Autotune5080.jpg)
-
----
-
-### Features and benchmarks introduced in the v1.4 beta
-
-#### Multi-GPU Support — your cards, your choice
-
-**Run supported GPUs together, or leave one free for gaming.** RellikRig detects your cards, remembers which ones you enable, and gives each GPU its own mining controls and statistics.
-
-- **Different pools for different GPUs:** Send supported cards to different Pearl pools at the same time, or use one pool for the whole rig.
-- **Pool choices stay with the card:** Your assignments follow the GPU even if the system lists your cards in a different order.
-- **Clearer GPU cards:** Check each card’s speed, accepted shares, temperature, power, and efficiency. The cards show clocks, fan speed, load, and memory use.
-
-Split your rig between compatible Pearl pools to suit how you want to mine. NOCK availability still depends on the selected pool and the work it provides.
-
-#### Live Auto Tune — find a profile for each GPU
-
-Try supported graphics and memory clock settings **while the selected GPU is mining**, then compare three profiles:
-
-| Profile | What it aims for |
+| Coin | Mining options |
 |---|---|
-| **Fastest** | The highest measured mining speed among the tested settings. |
-| **Balanced** | A balance between mining speed and power use. |
-| **Efficient** | The best measured work per unit of energy among the tested settings. |
+| **NEB — Neural Engine Byte** | GPU only, CPU only, or GPU + CPU as independent workers. An experimental shared-ticket option is available on compatible configurations. |
+| **Pearl (PRL)** | NVIDIA GPU mining on compatible pools. |
+| **Pearl + NOCK** | Optional merge mining (beta) on supported Linux configurations and compatible pools. Windows NOCK merge mining is currently unavailable. |
+| **Quantus (QTC)** | GPU mining through a supported pool or a configured private Quantus node. QTC uses the GPU's current clocks. |
 
-Auto Tune uses the settings available for each card, screens candidates with 10-second readings, and verifies finalists with 60-second readings. The selected profile is monitored during a saved 30-minute stability benchmark. Profiles belong to the GPU they were tested on. The tuner supports GeForce RTX 20, 30, 40, and 50 series subject to card and driver controls; physical Windows qualification of the RTX 3070 and RTX 2070 remains pending. You can tune eligible GPUs one at a time in a queue and choose which profile to apply afterward.
+The available devices, tuning controls and pool options depend on the selected coin, hardware and platform.
 
-**Changing GPU overclock settings requires administrator rights.** On Windows, approve setup of the tuning service from GPU Tuning in Settings. On Linux, the separate helper setup provides unattended tuning after one administrator approval.
+## Multi-GPU support
 
-**Mining-only tuning:** During normal Pause or Stop, RellikRig clears its own clock overrides so your existing GPU settings can take over again. On Windows, RellikRig hands control back to MSI Afterburner when the tuning session ends. The Linux options to suspend LACT affect **all GPUs**, as labeled in Settings. Driver failures can still require manual recovery.
+**Run several supported graphics cards together, or keep one free for gaming.** RellikRig detects your GPUs, remembers which cards you enable and gives each card its own controls and stats.
 
-#### Benchmarks you can compare later
+- Select which GPUs mine and view the speed, power, temperature, efficiency, clocks, memory use and shares for each card.
+- Use one pool for the whole rig or assign compatible pools to individual GPUs.
+- Configure independent NEB CPU mining, including the number of CPU threads to use.
+- See CPU usage, clock speeds, RAM, power, temperature and share counts where supported readings are available.
+- Keep mining in the background with desktop idle mining, pause/resume, system tray controls and optional startup preferences.
 
-- **30-minute profile benchmarks:** Compare hashrate, power, efficiency, and temperature over a longer run.
-- **Live measurements and saved history:** Review results later when choosing a profile.
-- **Keep interrupted results:** Measurements are preserved if a benchmark ends before it finishes.
+![RellikRig v1.52 pool settings with GPU and CPU mining, per-GPU pool assignments and backup pool options](docs/media/v1.52/PoolSettings.webp)
 
-#### Live profile examples
+## Pool Rotation
 
-**Fastest**
+Set your primary pool in **Settings → Pool**, then open **Pool Rotation** and configure a second compatible pool. Each pool can have its own wallet and worker name. Your rotation settings are remembered when switching coins or turning rotation off.
 
-![RellikRig dashboard mining with the Fastest profile](docs/media/profile-fastest-5080.png)
+| Mode | What it does | Default |
+|---|---|---:|
+| **Off** | Use your normal pool setup. | — |
+| **Timer** | Switch pools after the selected number of minutes. | 10 minutes |
+| **Jobs** (NEB) | Switch after the selected number of mining jobs. | 5 jobs |
+| **Model** (NEB) | Switch after the selected number of model changes. Recommended NEB rotation option. | 2 changes |
+| **Matrix** (Pearl) | Switch after the selected number of matrix changes, where supported. | 2 changes |
 
-**Efficient**
+Rotation options depend on the coin and controller. Rotation replaces automatic backup failover while enabled. Switches may briefly interrupt work or reconnect workers; NEB rotation coordinates the handoff with pending shares. Tuning and benchmarks are allowed to finish before rotation proceeds.
 
-![RellikRig dashboard mining with the Efficient profile](docs/media/profile-efficient-5080.png)
+![RellikRig v1.52 Pool Rotation settings showing Off, Timer, Jobs and Model modes](docs/media/v1.52/PoolHopper.webp)
 
-#### 30-minute benchmark results
+## Automatic GPU tuning
 
-These results are from three completed 30-minute stability benchmarks on one NVIDIA GeForce RTX 5080 using a Windows v1.41 Beta test build. Values are measured averages. The distributed executable contains the same tested mining and tuning components; later outer interface changes were tested separately.
+Choose the balance that works for your rig. AutoTune tests supported GPU clock, memory and power settings, records the results and lets you choose a saved profile for each physical card.
 
-| Auto Tune profile | Pearl hashrate | Board power | Efficiency | GPU temperature |
-|---|---:|---:|---:|---:|
-| Fastest | 253.50 TH/s | 386.29 W | 656.26 GH/W | 74.72 °C |
-| Balanced | 241.10 TH/s | 305.98 W | 787.97 GH/W | 67.35 °C |
-| Efficient | 232.32 TH/s | 270.00 W | 860.46 GH/W | 64.27 °C |
+| Profile | Focus |
+|---|---|
+| **Rellik Fastest** | Highest measured mining speed among the settings tested. |
+| **Rellik Balanced** | A balance between speed and energy use. |
+| **Rellik Efficient** | Best measured work per unit of energy among the settings tested. |
 
-Results vary with the GPU, drivers, cooling, power limits, and workload.
+- Tune supported GPUs individually or queue eligible cards with **Tune all GPUs**.
+- NEB compares settings against the same recorded mining work for a fairer comparison. Selected profiles are checked on the live pool.
+- Save performance and stability benchmarks and compare results before applying a profile.
+- Confirmed unstable settings can be excluded from later tuning trials. Recovery can return to a known working profile when available.
+- RellikRig normally releases its own clock overrides when mining pauses or stops, allowing your existing GPU settings to take over again.
 
-![30-minute benchmark results showing Fastest and Balanced profiles](docs/media/benchmark-30-minute-results.png)
+![RellikRig v1.52 GPU tuning settings with profile selection, saved results and Tune all GPUs](docs/media/v1.52/AutoTune.webp)
 
-![30-minute benchmark results and performance history](docs/media/benchmark-30-minute-history.png)
+GPU tuning requires supported hardware and driver controls, plus administrator authorization for the tuning helper. Start at stock settings if your driver is unstable. Linux LACT suspension options apply to all GPUs, as labeled. Driver failures can require manual recovery or a reboot. Rerun AutoTune if the application skips saved NEB clocks after an engine update.
 
-#### Better recovery when a run hits trouble
+## Benchmarks, earnings and pool stats
 
-- **Worker retries:** GPU workers keep retrying after disconnects and recoverable mining errors.
-- **Remember failed settings:** Auto Tune records settings that fail, helping it avoid repeating the same bad combination.
-- **Return to a working profile:** When recovery succeeds, tuning returns to the last stable clocks. A driver that remains unavailable may still need a reboot.
+Compare real mining measurements instead of guessing from a single hashrate reading.
 
-Grouped settings, the first-run wallet reminder, diagnostics ZIPs, basic charts, and manual update checks remain available. These build on earlier releases.
+- Record performance history and run benchmarks to compare hashrate, watts, efficiency, temperature, share results and stability.
+- Compare estimated NEB earnings using a live rate or a saved benchmark.
+- Review wallet stats, pool workers, pending block maturity and recorded payouts.
+- View Pearl, NEB and QTC network charts and export saved benchmark results as CSV or JSON.
 
-### Download and quick start
+![RellikRig v1.52 benchmark history and NEB earnings estimator displaying previously saved test results](docs/media/v1.52/Benchmark.webp)
 
-[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r35-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-35_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-35_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
+The earnings calculator estimates gross rewards before fees. Actual earnings depend on network difficulty, price, pool rules, accepted work and uptime. Saved results can include earlier RellikRig versions; the screenshot above includes a v1.51 result.
 
-**Windows** · Close RellikRig from the tray, then run the x64 Setup above. Setup replaces managed files and preserves settings. The installer is unsigned. Verify the download against the checksum list before running it.
+## Download and quick start
 
-**Linux r35 · December 17** — Choose **Install and restart** on a managed installation to download, verify and install the update. Expect a brief mining interruption during restart. Desktop supports a short tray startup delay and reloads the dashboard after a confirmed restart. Headless LAN includes the updated dashboard.
+Download compiled packages from the [official v1.52 release](https://github.com/RellikRig/RellikRig/releases/tag/v1.52).
 
-If a previous build only offers **Download update**, use the verified installer below once. For manual Desktop upgrades, exit the tray first and mark the AppImage executable. Reopening the same build from the AppImage or Desktop Setup opens the dashboard in its own Chrome or Chromium window when available.
+| Platform | Download |
+|---|---|
+| Windows x64 | [Windows Setup (.exe)](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe) |
+| Linux Desktop x86-64 | [AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r35-x86_64.AppImage) |
+| Ubuntu / compatible Debian desktop amd64 | [Desktop Setup (.deb)](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-35_amd64.deb) |
+| Ubuntu / compatible Debian server amd64 | [Headless LAN (.deb)](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-35_amd64.deb) |
+| Verification | [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt) |
 
-**Linux** · Run this block as your normal rig user on x86-64 Linux with systemd, glibc 2.38 or newer and a working NVIDIA driver. Headless LAN requires a Debian-based system with apt. The installer selects the existing edition first and checks the package hash before installation.
+Linux requires **glibc 2.38 or newer**, systemd and a working NVIDIA driver for GPU mining and tuning. Ubuntu 24.04 or newer is a suitable starting point for the headless package. Available tuning and telemetry vary by GPU and driver. No new macOS package is included in v1.52.
+
+### Windows
+
+Close RellikRig from the system tray before updating. Download Windows Setup, verify it against the checksum list, and run it. Setup refreshes managed files and shortcuts while preserving saved settings. The installer is unsigned.
+
+To download, check and launch it using PowerShell:
+
+```powershell
+$file = 'RellikRig-Windows-1.52-r33-x64-Setup.exe'
+Invoke-WebRequest -Uri 'https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r33-x64-Setup.exe' -OutFile $file -ErrorAction Stop
+$hash = (Get-FileHash -Path $file -Algorithm SHA256 -ErrorAction Stop).Hash
+if ($hash -ne 'e5dce4bb536d6b18ac364472d1904e6fbe18af96dcf818431def02ea58c626cc') {
+    throw 'RellikRig installer checksum mismatch'
+}
+Start-Process -FilePath (Join-Path $PWD.Path $file) -Wait
+```
+
+### Linux Desktop or Headless LAN
+
+**Already installed?** On managed Linux r35 installations, select **Install and restart** in the dashboard. RellikRig downloads and verifies the update before installing it. Expect a brief mining interruption during restart. Desktop supports a short tray startup delay and reloads the dashboard after a confirmed restart. The headless edition includes the updated dashboard.
+
+If an earlier build only offers **Download update**, run the verified installer below once. For a manual Desktop upgrade, exit RellikRig from the tray first and make the AppImage executable. Reopening the same build opens the dashboard in a dedicated Chrome or Chromium window when available.
+
+Run the following as your normal rig user. The official installer detects an installed edition first, then selects Desktop in a graphical session or Headless LAN otherwise. It checks the downloaded package before installing and preserves settings during managed upgrades.
 
 ```bash
 (
@@ -121,39 +149,113 @@ If a previous build only offers **Download update**, use the verified installer 
 )
 ```
 
-On a fresh machine the script chooses Desktop in a graphical session and Headless LAN otherwise. To choose explicitly, use `bash "$script" desktop` or `bash "$script" headless` on the last command line. Follow the setup prompts for a new headless rig. Run `rellikrig-cli setup-code` as the rig account if the dashboard requests a code.
+To choose an edition explicitly, replace the last command inside the block with `bash "$script" desktop` or `bash "$script" headless`. For the optional Linux desktop tuning helper, use `bash "$script" desktop --with-tuning`.
 
-Managed upgrades keep your settings. Review the pool and wallet before starting. If saved NEB clocks are skipped after an engine change, rerun AutoTune on that GPU.
+You can also download and verify the AppImage manually, make it executable and launch it as your desktop user. For the verified Desktop Setup DEB, use `sudo apt install ./rellikrig-desktop-setup_1.52-35_amd64.deb`, then open **RellikRig Setup** from the application menu.
 
-#### Headless dashboard
+### Remote Ubuntu/Debian setup over SSH
 
-If the service is already active, skip the setup command. On a new installation that asks for a LAN address, run the following as the rig user.
+The headless edition runs mining and the web dashboard on the rig. Manage it from a browser on your local network without installing a desktop environment or leaving an SSH session open.
+
+1. On the rig's console, enable SSH if necessary:
+
+   ```bash
+   sudo apt update && sudo apt install openssh-server
+   sudo systemctl enable --now ssh
+   hostname -I
+   ```
+
+2. Connect from your PC, replacing the example with your rig's username and private LAN IP:
+
+   ```bash
+   ssh rig@192.168.1.50
+   ```
+
+3. For NVIDIA GPU mining, check that `nvidia-smi` lists your cards. Run the Linux installation block above in the SSH session with `bash "$script" headless` as its final command.
+4. Follow the printed setup instructions. If a fresh install asks for a particular account and address, run the command below as the rig user. Skip this if the service is already configured and active.
+
+   ```bash
+   hostname -I
+   printf 'Rig LAN IP: '
+   IFS= read -r RIG_IP
+   sudo rellikrig-headless-lan-setup --user "$(id -un)" --bind "$RIG_IP" --password-in-browser
+   systemctl status rellikrig-headless.service --no-pager
+   ```
+
+5. Open the printed HTTPS dashboard address on a device on the same LAN. Verify the rig's certificate fingerprint. If requested, run `rellikrig-cli setup-code` as the rig account, enter the one-time code and set a dashboard password.
+
+Keep the dashboard on your private network. No public tunnel or router port forwarding is required.
+
+### Start mining
+
+1. Open **Settings → Pool**.
+2. Choose your coin and enter your own receiving address, worker and pool.
+3. Enable the GPUs or CPU threads you want to use. Configure rotation or a backup pool if needed.
+4. Save settings and select **Start miner**.
+5. Check the dashboard for fresh hashrate and accepted shares.
+
+### Git repository
+
+The public repository contains documentation, media and release downloads. RellikRig is supplied as a compiled application. Cloning is optional and does not install the miner.
 
 ```bash
-hostname -I
-printf 'Rig LAN IP: '
-IFS= read -r RIG_IP
-sudo rellikrig-headless-lan-setup --user "$(id -un)" --bind "$RIG_IP" --password-in-browser
+git clone --depth 1 https://github.com/RellikRig/RellikRig.git
+cd RellikRig
 ```
 
-Open the HTTPS address printed during setup on the same LAN. Check the displayed certificate fingerprint before trusting it. Enter the one-time code and set a dashboard password. Keep the dashboard off the public internet.
+## Developer fees
 
-#### Headless dashboard preview
+| Mode | Official Rellik Pool | Other supported pools |
+|---|---:|---:|
+| NEB | **0%** | 2% of active mining time on external pools |
+| Pearl | **0%** | 2% |
 
-These screenshots are from v1.41 Beta. The miner continues running when you close the browser or disconnect SSH.
+Pool fees are separate. NEB rotation preserves the external-pool fee allocation without charging developer time for mining on RellikPool. Check the selected QTC pool or node for its own terms.
 
-![RellikRig headless dashboard with live GPU statistics and console](docs/media/headless-dashboard.jpg)
+## NOCK merge mining (beta)
 
-![Headless GPU tuning with saved profiles, current settings and live readings](docs/media/headless-autotune.jpg)
+On supported Linux configurations, select Pearl and enable NOCK in **Settings → Merge Mining**, enter your own NOCK receiving address and save.
 
-![Headless benchmark history with the selected profile’s saved clock settings](docs/media/headless-benchmarks.jpg)
+NOCK availability depends on compatible pool work. Mining may fall back to Pearl only, and NOCK stats may lag. The dashboard distinguishes received jobs and local shared work from pool-confirmed NOCK receipts. Pool credit and wallet payouts are separate. **Windows NOCK merge mining is unavailable in v1.52.**
 
-[v1.51 release notes](https://github.com/RellikRig/RellikRig/releases/tag/v1.51) · [Earlier v1.41 headless install guide](headless-web/INSTALL-UBUNTU.md)
+## Compatibility, testing and known limitations
+
+- The public v1.52 CUDA packages cover RTX 20, 30, 40 and 50 series with optimized paths for selected cards and fallback paths for other supported models. This is architecture coverage; individual card and driver combinations still need qualification.
+- Linux r35 fresh installs, upgrades, repeated launches, rollback and downgrade protection were checked in isolated environments; the desktop tray was tested on a live Linux rig. Headless LAN installation and upgrades passed isolated checks. Windows installer, upgrade, dashboard and runtime checks included Wine and simulated device tests. Native Windows GPU and sensor coverage, final-package live stability and external Pearl pool testing remain limited.
+- CPU temperature and power readings depend on available sensors. Where supported, CPU thermal protection can pause work when the processor gets too hot. On Windows, a compatible local HWiNFO sensor feed can provide readings; confirm that temperature is displayed before relying on a cutoff.
+- GPU tuning depends on the card and driver. Use stock settings if needed. QTC uses current GPU clocks. After an engine change, saved NEB profiles may require revalidation.
+- Pool-side stale shares are possible during job changes or network delays. NOCK remains beta and is not available on Windows.
+- Windows Setup is unsigned. Download only from the official release and verify the matching SHA-256 file.
 
 <details>
-<summary><strong>Earlier Windows, Linux, and macOS downloads</strong></summary>
+<summary><strong>Earlier benchmarks and interface previews</strong></summary>
 
-These are earlier, separate releases. Windows, Linux, and macOS support differs by version and hardware.
+The following were measured or captured in earlier releases and are retained for reference. They are not v1.52 performance guarantees.
+
+**Windows v1.41 Beta — RTX 5080, 30-minute Pearl benchmark averages**
+
+| Profile | Pearl hashrate | Board power | Efficiency | GPU temperature |
+|---|---:|---:|---:|---:|
+| Fastest | 253.50 TH/s | 386.29 W | 656.26 GH/J | 74.72 °C |
+| Balanced | 241.10 TH/s | 305.98 W | 787.97 GH/J | 67.35 °C |
+| Efficient | 232.32 TH/s | 270.00 W | 860.46 GH/J | 64.27 °C |
+
+Earlier per-card mining profiles were exercised on the RTX 2070, RTX 3070 and RTX 5080. Older NVIDIA measurements include H100 SXM (221.98 TH/s), RTX PRO 4500 Blackwell (154.96 TH/s), and RTX A6000 (89.13 TH/s) for Pearl. Results depend on workload, driver, clocks and cooling.
+
+[Multi-GPU dashboard](docs/media/Multipooldashboard.jpg) · [Per-GPU pool settings](docs/media/Multipool.jpg) · [GPU tuning](docs/media/Autotune5080.jpg)
+
+[Fastest profile example](docs/media/profile-fastest-5080.png) · [Efficient profile example](docs/media/profile-efficient-5080.png) · [30-minute results](docs/media/benchmark-30-minute-results.png) · [Benchmark history](docs/media/benchmark-30-minute-history.png)
+
+[Earlier headless dashboard](docs/media/headless-dashboard.jpg) · [Headless AutoTune](docs/media/headless-autotune.jpg) · [Headless benchmarks](docs/media/headless-benchmarks.jpg) · [v1.41 headless installation guide](headless-web/INSTALL-UBUNTU.md)
+
+[Earlier v1.3 demonstration GIF](docs/media/RellikRig-v1.3-beta.gif) · [Video](docs/media/RellikRig-v1.3-beta.mp4)
+
+</details>
+
+<details>
+<summary><strong>Earlier versions and legacy downloads</strong></summary>
+
+[All releases](https://github.com/RellikRig/RellikRig/releases) · [v1.51](https://github.com/RellikRig/RellikRig/releases/tag/v1.51) · [v1.41](https://github.com/RellikRig/RellikRig/releases/tag/v1.41)
 
 | Platform | Earlier download | Version |
 |---|---|---|
@@ -162,122 +264,21 @@ These are earlier, separate releases. Windows, Linux, and macOS support differs 
 | Ubuntu amd64 | [DEB package](https://github.com/RellikRig/RellikRig/releases/download/v1.23b-rc/rellikrig_1.23b_amd64.deb) | v1.23b |
 | macOS Apple Silicon | [Earlier preview assets](https://github.com/RellikRig/RellikRig/releases/tag/v1.23a-rc1#assets) | v1.23a RC1 |
 
-Use the checksum list for the exact release: [v1.23b SHA256SUMS](https://github.com/RellikRig/RellikRig/releases/download/v1.23b-rc/SHA256SUMS) or the [v1.23a RC1 assets](https://github.com/RellikRig/RellikRig/releases/tag/v1.23a-rc1#assets). [v1.22 downloads](https://github.com/RellikRig/RellikRig/releases/tag/v1.22) also remain available.
+Use the exact release's checksums: [v1.23b SHA256SUMS](https://github.com/RellikRig/RellikRig/releases/download/v1.23b-rc/SHA256SUMS) or [v1.23a RC1 assets](https://github.com/RellikRig/RellikRig/releases/tag/v1.23a-rc1#assets). [v1.22 downloads](https://github.com/RellikRig/RellikRig/releases/tag/v1.22) remain available. Platform and hardware support varies by release.
 
 </details>
 
----
+## Support and community
 
-### Hardware and testing
-
-Linux desktop and headless upgrade checks passed in isolated environments. Windows Setup, upgrades and dashboard checks passed under Wine. Six NEB scanner pairs matched across 469 CUDA code sections. Dispatch checks used simulated devices. Native Windows GPU and sensor coverage, live pool stability on the final packages and external Pearl pool testing remain limited. Windows NOCK merge mining is unavailable.
-
-#### Earlier hardware results
-
-The v1.4 beta release describes Linux Auto Tune support for **GeForce RTX 20, 30, 40, and 50 series**. Available tuning controls depend on the individual GPU and driver.
-
-Windows RTX 5080 testing included a 30-minute Fastest run with 115 pool-confirmed NOCK receipts and a separate 30-minute Balanced run. Windows physical qualification of the RTX 3070 and RTX 2070 remains pending.
-
-The supplied interface previews show an **RTX 5080 and two RTX 3070s** with independent controls and pool assignments. Earlier per-card mining profile work was tested on the **RTX 2070, RTX 3070, and RTX 5080**. These observations do not establish that every model or combination has been tested, or that every card has completed a long Auto Tune run.
-
-<details>
-<summary><strong>Earlier v1.23b testing</strong></summary>
-
-- **Garuda Linux:** The v1.23b AppImage was tested on Garuda.
-- **Ubuntu 24.04:** The v1.23b AppImage and DEB passed container startup checks. Those checks do not establish live GPU mining on Ubuntu or test the newer v1.4 packages.
-- **Windows:** In v1.23b, RTX 3070 and RTX 5080 workers started. The RTX 2070 passed offline proof and local submission checks; live Windows mining on that card was not verified for that build.
-
-</details>
-
-<details>
-<summary><strong>Earlier NVIDIA benchmarks</strong></summary>
-
-| GPU | VRAM | Observed Pearl hashrate |
-|---|---|---|
-| NVIDIA H100 SXM | 80 GB | 221.98 TH/s |
-| NVIDIA RTX PRO 4500 Blackwell | 32 GB | 154.96 TH/s |
-| NVIDIA RTX A6000 | 48 GB | 89.13 TH/s |
-
-These historical results are not v1.4 Auto Tune benchmarks.
-
-</details>
-
-Results vary with drivers, power limits, cooling, and workload. A saved profile is a measured result, not a guarantee of speed, stability, uptime, or earnings.
-
-### Features
-
-- Native RellikRig mining engine for NVIDIA GPUs on Windows/Linux, with version-specific platform support
-- Independent GPU selection, per-card stats, and remembered settings
-- Per-GPU pool choices and Live Auto Tune in v1.41 Beta, with hardware testing varying by platform
-- Live dashboard, smoothed efficiency readings, and an expandable console
-- Primary and backup pool settings
-- Idle-aware mining, pause/resume, and system tray controls
-- Optional start-on-launch
-- Mining calculator, benchmarks, and saved performance history
-- Grouped settings, a first-run wallet reminder, and diagnostics export
-- Optional **NOCK merge mining (beta)**
-- Persistent settings and mining totals outside the install folder
-
----
-
-### What is Merge Mining?
-
-Merge mining uses shared GPU work to submit work for **Pearl and NOCK** without adding another GPU.
-
-- Pearl is the primary coin.
-- When compatible NOCK work is available, the miner can also submit work for NOCK.
-- Rewards depend on accepted work and the applicable pool rules. Speed, power use, and earnings vary.
-
-NOCK remains in **beta**. Mining can fall back to Pearl only, and NOCK statistics can lag or be unavailable.
-
----
-
-### Fees
-
-| Where a GPU mines | RellikRig developer fee |
-|---|---|
-| Rellik Pool | **0%** |
-| Other pools | **2%** |
-
-Pool fees are separate. For NEB, the developer fee is based on active mining time. With per-GPU pools, the developer fee follows the pool each card uses.
-
----
-
-### NOCK Merge Mining (Beta, supported Linux configurations only)
-
-1. Open **Settings → Merge Mining**.
-2. Enable **Pearl + NOCK**.
-3. Enter your own NOCK receiving address.
-4. Save your settings and apply them to the mining session.
-
-The dashboard shows which GPUs have NOCK jobs. Local shared work may be shown in MAC/s or TMAC/s; **that activity is separate from verified, committed NOCK receipts**. Receipts are attributed per card when known, or shown as shared receipts otherwise.
-
-**An incoming job is not a confirmed receipt, and a receipt is not a wallet payment.** Check pool credit and payouts separately. Selecting a Pearl pool for a card does not by itself establish NOCK support on that pool.
-
----
-
-### Important Notes
-
-- **v1.52 includes Linux and Windows downloads.** No new macOS package is included.
-- **Auto Tune changes GPU clocks.** Stability checks can catch failed settings, but some driver failures still need a reboot. Recovery is not guaranteed.
-- **Use your own receiving addresses.** Review saved wallet and pool settings before starting.
-- **Use a recent NVIDIA driver** and the tuning controls supported by your card.
-- Download only from the official repository and verify the matching checksums. Follow the known issues for the exact release you use.
-- This is closed-source software.
-
----
-
-### Support & Contact
-
-Report issues to **[rellikdev@gmail.com](mailto:rellikdev@gmail.com)**. Include the app version, operating system, GPU and driver, pool, and what happened. For a tuning issue, say which card and profile were selected.
-
-Use **Save diagnostics ZIP** or **Submit Diagnostics** in Settings when helpful. Review the file before sharing and remove wallet addresses, account details, private paths, and credentials. Never share private keys or seed phrases.
-
-- **Email:** [rellikdev@gmail.com](mailto:rellikdev@gmail.com)
-- **X:** [@rellikdev](https://x.com/rellikdev)
+- **Website:** [rellik.dev](https://rellik.dev)
+- **Pools:** [Rellik Pool — NEB](https://neb.rellik.dev) · [Rellik Pool — Pearl](https://pearl.rellik.dev)
+- **Email / bug reports:** [rellikdev@gmail.com](mailto:rellikdev@gmail.com)
+- **Discord:** [RellikRig community channel](https://discord.com/channels/1583060408170848309/1583060466417278986)
+- **X / Twitter:** [@rellikdev](https://x.com/rellikdev)
 - **TikTok:** [@rellik.dev](https://www.tiktok.com/@rellik.dev)
 - **Reddit:** [u/RellikDev](https://www.reddit.com/u/RellikDev)
-- Additional support details: [SUPPORT.md](SUPPORT.md)
+
+For troubleshooting, include your RellikRig version, operating system, device and driver, selected coin and pool, and what happened. Use the diagnostics export in Settings when helpful. Review diagnostics before sharing them; never include private keys, seed phrases or credentials. See [SUPPORT.md](SUPPORT.md).
 
 ---
 
