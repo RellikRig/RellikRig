@@ -1,3 +1,77 @@
+## RellikRig v1.54 · Windows and Linux r10
+
+[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Windows-1.54-r10-x64-Setup.exe) · [Linux Desktop tarball](https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Desktop-Linux-1.54-r10-x86_64.tar.gz) · [Linux Headless tarball](https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Headless-Linux-1.54-r10-x86_64.tar.gz) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.54/rellikrig-headless-lan_1.54-10_amd64.deb) · [HiveOS 1.54.4](https://github.com/RellikRig/RellikRig/releases/download/v1.54/rellikrig-1.54.4.tar.gz) · [Linux installer](https://github.com/RellikRig/RellikRig/releases/download/v1.54/install-linux.sh) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.54/SHA256SUMS.txt)
+
+### What's new in v1.54
+
+- **CAMO CPU mining:** Mine CAMO on Linux and Windows alongside GPU mining, with independent CPU coin and custom pool selection and TLS support for Rellik Pool.
+- **HiveOS 1.54.4:** Added a custom miner package for HiveOS supporting NEB, Pearl, and CAMO.
+- **HiveOS combined NEB and CAMO:** A NEB flight sheet can optionally start CAMO CPU mining by adding `--camo-wallet` to Extra config. NEB and CAMO use separate wallets and stats ports. The default combined CAMO pool is `stratum+ssl://camo.rellik.dev:4242`. Existing single-coin HiveOS flight sheets are unchanged. NEB stats stay in the primary HiveOS fields. CAMO hashrate and shares are reported in the secondary dual-mining fields.
+- **Startup options:** Restore the last start, pause, or stop choice after a server restart, start mining automatically when RellikRig launches, or launch RellikRig when you sign in. The headless Linux edition also supports starting on boot.
+- **Dashboard updates:** The dashboard refreshes every 5 seconds while visible and after control actions and settings saves. Linux and Windows dashboards are more consistent, including on narrow screens.
+- **Desktop shortcuts:** The Windows and Linux desktop installers create a desktop shortcut.
+- **Fixes:** Fixed Windows NEB state ownership when RellikRig runs with elevated permissions, and fixed AutoTune so a completed live test can finish and report its remaining time. Additional stability fixes are included across Linux and Windows.
+- **QTC:** QTC is no longer supported.
+
+### Install or update
+
+**Windows** · Close RellikRig from the tray, then run `RellikRig-Windows-1.54-r10-x64-Setup.exe`. Setup replaces managed files and preserves your wallets and settings. The installer is unsigned; verify the SHA-256 checksum before running it.
+
+**Linux** · Run this block as your normal rig user on x86-64 Linux with systemd, glibc 2.38 or newer (Ubuntu 24.04 or newer), libstdc++ providing `GLIBCXX_3.4.31`, and a working NVIDIA driver. The DEB package requires a Debian-based system with apt. The installer verifies the package hash before installing.
+
+```bash
+(
+  set -eu
+  script=$(mktemp)
+  trap 'rm -f -- "$script"' EXIT
+  curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.54/install-linux.sh -o "$script"
+  echo "78958aaf14630cb8515bde85e9bbd5621612aad5f08f3f5d72a60fe27001a7a5  $script" | sha256sum -c -
+  bash "$script"
+)
+```
+
+To pick an edition explicitly, pass `desktop` or `headless` on the last line (`bash "$script" desktop` or `bash "$script" headless`).
+
+**Headless LAN with apt** · Run the following as your normal rig user on a Debian-based system with apt. It downloads [`rellikrig-headless-lan_1.54-10_amd64.deb`](https://github.com/RellikRig/RellikRig/releases/download/v1.54/rellikrig-headless-lan_1.54-10_amd64.deb) from this release, verifies its SHA-256, and only then installs it with `sudo apt install`. The block stops if the download or the checksum check fails.
+
+```bash
+(
+  set -eu
+  deb=rellikrig-headless-lan_1.54-10_amd64.deb
+  curl -fL --proto '=https' --proto-redir '=https' -o "$deb" "https://github.com/RellikRig/RellikRig/releases/download/v1.54/$deb"
+  echo "2af0e5fa8c40f95a3775726f65d6cf2b36bd0b26b57f2f2a92682e77f34e6e05  $deb" | sha256sum -c -
+  sudo apt install "./$deb"
+)
+```
+
+**Headless LAN with the Linux installer** · This downloads and verifies `install-linux.sh`, then runs it with the `headless` argument, which downloads the same headless DEB, verifies it, and installs it with apt.
+
+```bash
+(
+  set -eu
+  script=$(mktemp)
+  trap 'rm -f -- "$script"' EXIT
+  curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.54/install-linux.sh -o "$script"
+  echo "78958aaf14630cb8515bde85e9bbd5621612aad5f08f3f5d72a60fe27001a7a5  $script" | sha256sum -c -
+  bash "$script" headless
+)
+```
+
+### Checksums (SHA-256)
+
+| File | Size | SHA-256 |
+| --- | ---: | --- |
+| `RellikRig-Windows-1.54-r10-x64-Setup.exe` | 28,251,532 B | `44f009bcdf42b43c6ba6f543b499c7fb5ed8ea5a114cda20e4d948690d8abc95` |
+| `RellikRig-Desktop-Linux-1.54-r10-x86_64.tar.gz` | 229,757,160 B | `c7df9e1719b40b1ddc98f427c6291b9cb9c6e15517a9486b7d0fdf21f35deb52` |
+| `RellikRig-Headless-Linux-1.54-r10-x86_64.tar.gz` | 163,365,740 B | `62b56565c37cc4fc357b0fc8e75be6e50bad8d1f10721dbe196fc41051be4ec6` |
+| `rellikrig-headless-lan_1.54-10_amd64.deb` | 163,389,398 B | `2af0e5fa8c40f95a3775726f65d6cf2b36bd0b26b57f2f2a92682e77f34e6e05` |
+| `rellikrig-1.54.4.tar.gz` | 105,337,970 B | `30e2668ebbf7173dc25a335400498738ca68265daab34be38fe2e5884012d56a` |
+| `install-linux.sh` | 13,098 B | `78958aaf14630cb8515bde85e9bbd5621612aad5f08f3f5d72a60fe27001a7a5` |
+
+### License
+
+RellikRig is distributed as a closed-source application.
+
 ## RellikRig v1.52 · Linux Desktop and Headless LAN r38, Windows r38
 
 [Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Windows-1.52-r38-x64-Setup.exe) · [Linux Desktop AppImage](https://github.com/RellikRig/RellikRig/releases/download/v1.52/RellikRig-Desktop-Linux-1.52-r38-x86_64.AppImage) · [Desktop Setup DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-desktop-setup_1.52-38_amd64.deb) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.52/rellikrig-headless-lan_1.52-38_amd64.deb) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.52/SHA256SUMS.txt)
