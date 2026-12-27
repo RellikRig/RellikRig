@@ -29,8 +29,8 @@ fi
 shift
 case "$edition" in
     desktop)
-        asset='RellikRig-Desktop-Linux-1.54-r10-x86_64.tar.gz'
-        expected='c7df9e1719b40b1ddc98f427c6291b9cb9c6e15517a9486b7d0fdf21f35deb52'
+        asset='RellikRig-Desktop-Linux-1.54-r1-x86_64.tar.gz'
+        expected='d472f8afceef668ac5145a83cccca35f0eea8b1b3249ae1c8bdccd71034f9834'
         [[ $# == 0 || ( $# == 1 && ( $1 == --stage || $1 == --with-tuning ) ) ]] || { usage >&2; exit 2; }
         [[ $EUID != 0 ]] || fail 'Run the desktop installer as your normal desktop account.'
         if [[ ${1:-} == --with-tuning ]]; then
@@ -38,8 +38,8 @@ case "$edition" in
         fi
         ;;
     headless)
-        asset='rellikrig-headless-lan_1.54-10_amd64.deb'
-        expected='2af0e5fa8c40f95a3775726f65d6cf2b36bd0b26b57f2f2a92682e77f34e6e05'
+        asset='rellikrig-headless-lan_1.54-11_amd64.deb'
+        expected='a48abde045d6a026ac6a813c5142976dd329fb343ac781f42802e387c29a6b24'
         [[ $# == 0 ]] || { usage >&2; exit 2; }
         command -v apt-get >/dev/null || fail 'Headless LAN needs a Debian-family system with apt.'
         if [[ $EUID != 0 ]]; then
@@ -65,7 +65,7 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/rellikrig-install.XXXXXXXX")
 trap 'rm -r -- "$work"' EXIT
 package="$work/$asset"
 repo='RellikRig/RellikRig'
-tag='v1.54'
+tag='v1.54-r1'
 origin="https://github.com/$repo/releases/download/$tag"
 printf 'Downloading %s\n' "$asset"
 downloaded=false

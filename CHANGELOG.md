@@ -1,3 +1,66 @@
+## RellikRig v1.54 r1 hotfix · live NEB pool payouts
+
+[Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/RellikRig-Windows-1.54-r1-x64-Setup.exe) · [Linux Desktop tarball](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/RellikRig-Desktop-Linux-1.54-r1-x86_64.tar.gz) · [Linux Headless tarball](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/RellikRig-Headless-Linux-1.54-r1-x86_64.tar.gz) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/rellikrig-headless-lan_1.54-11_amd64.deb) · [HiveOS 1.54.4 r1](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/rellikrig-1.54.4-r1.tar.gz) · [Linux installer](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/install-linux-1.54-r1.sh) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/SHA256SUMS.txt)
+
+This hotfix is based on the published v1.54 packages. It only changes NEB payout handling.
+
+- NEB mining on Rellik Pool can now be paid in NEB, PEARL, SOL, LTC, ETH, or USDT on Solana. These payout currencies are enabled by default.
+- BTC payouts are not live on Rellik Pool yet. A BTC payout is rejected with a message that says so.
+- Alternate payouts use the `ASSET:address.worker` login and need the Rellik Pool TLS ports 3443 or 3445. Native NEB addresses work as before.
+- Linux desktop and headless dashboard: USDT (Solana) is available for the main payout and for the second pool in pool rotation. A saved USDT rotation route keeps its currency when the form loads.
+- HiveOS: NEB flight sheets, including combined NEB + CAMO, accept the live payout wallet formats. Prefix the address with the payout currency, for example `USDT:YOUR_SOLANA_ADDRESS.WORKER`. A bare Solana address needs `--neb-payout-asset SOL` or `--neb-payout-asset USDT` in extra config. An empty `--neb-payout-asset` is rejected.
+- The controller and dashboard include this fix. GPU engines, kernels, CUDA libraries, RandomX, and the desktop tray are the published v1.54 files.
+
+This hotfix was checked offline.
+
+### Install or update
+
+**Windows** · Close RellikRig from the tray, then run `RellikRig-Windows-1.54-r1-x64-Setup.exe`. Setup replaces managed files and preserves your wallets and settings. The installer is unsigned; verify the SHA-256 checksum before running it.
+
+**Linux** · Run this block as your normal rig user on x86-64 Linux with systemd, glibc 2.38 or newer (Ubuntu 24.04 or newer), libstdc++ providing `GLIBCXX_3.4.31`, and a working NVIDIA driver. The DEB package requires a Debian-based system with apt. The installer verifies the package hash before installing.
+
+```bash
+(
+  set -eu
+  script=$(mktemp)
+  trap 'rm -f -- "$script"' EXIT
+  curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/install-linux-1.54-r1.sh -o "$script"
+  echo "11d256ec4eb9809915a6ac13dd030598ce5dd60f992a779648a577480b389e99  $script" | sha256sum -c -
+  bash "$script"
+)
+```
+
+To pick an edition explicitly, pass `desktop` or `headless` on the last line (`bash "$script" desktop` or `bash "$script" headless`).
+
+**Headless LAN with apt** · Run the following as your normal rig user on a Debian-based system with apt. It downloads [`rellikrig-headless-lan_1.54-11_amd64.deb`](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/rellikrig-headless-lan_1.54-11_amd64.deb) from this release, verifies its SHA-256, and only then installs it with `sudo apt install`. The Debian version 1.54-11 upgrades over the published 1.54-10. The block stops if the download or the checksum check fails.
+
+```bash
+(
+  set -eu
+  deb=rellikrig-headless-lan_1.54-11_amd64.deb
+  curl -fL --proto '=https' --proto-redir '=https' -o "$deb" "https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/$deb"
+  echo "a48abde045d6a026ac6a813c5142976dd329fb343ac781f42802e387c29a6b24  $deb" | sha256sum -c -
+  sudo apt install "./$deb"
+)
+```
+
+**HiveOS** · Download [`rellikrig-1.54.4-r1.tar.gz`](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/rellikrig-1.54.4-r1.tar.gz) and check it with `echo "91f9581d3c872eeaf288e7668641953646ede1897ad0b31a323b834fbc223ab2  rellikrig-1.54.4-r1.tar.gz" | sha256sum -c -`. The checksum file bundled beside the archive is `rellikrig-1.54.4-r1.tar.gz.sha256`. The README inside the HiveOS package still names the earlier checksum file `rellikrig-1.54.4.tar.gz.sha256`; use the command above, or `sha256sum -c rellikrig-1.54.4-r1.tar.gz.sha256` after downloading that sidecar.
+
+### Checksums (SHA-256)
+
+| File | Size | SHA-256 |
+| --- | ---: | --- |
+| `RellikRig-Windows-1.54-r1-x64-Setup.exe` | 28,321,780 B | `2b8d6b400cf1dc94fbd15df6a2959f5770428961c9a9bcae710cd927d49de4be` |
+| `RellikRig-Desktop-Linux-1.54-r1-x86_64.tar.gz` | 230,011,011 B | `d472f8afceef668ac5145a83cccca35f0eea8b1b3249ae1c8bdccd71034f9834` |
+| `RellikRig-Headless-Linux-1.54-r1-x86_64.tar.gz` | 163,524,376 B | `950c8b792084554da64915694fc56817371d58b314d5d5854127625b4fce94c2` |
+| `rellikrig-headless-lan_1.54-11_amd64.deb` | 163,390,570 B | `a48abde045d6a026ac6a813c5142976dd329fb343ac781f42802e387c29a6b24` |
+| `rellikrig-1.54.4-r1.tar.gz` | 104,516,853 B | `91f9581d3c872eeaf288e7668641953646ede1897ad0b31a323b834fbc223ab2` |
+| `install-linux-1.54-r1.sh` | 13,100 B | `11d256ec4eb9809915a6ac13dd030598ce5dd60f992a779648a577480b389e99` |
+
+### License
+
+RellikRig is distributed as a closed-source application.
+
 ## RellikRig v1.54 · Windows and Linux r10
 
 [Windows x64 Setup](https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Windows-1.54-r10-x64-Setup.exe) · [Linux Desktop tarball](https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Desktop-Linux-1.54-r10-x86_64.tar.gz) · [Linux Headless tarball](https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Headless-Linux-1.54-r10-x86_64.tar.gz) · [Headless LAN DEB](https://github.com/RellikRig/RellikRig/releases/download/v1.54/rellikrig-headless-lan_1.54-10_amd64.deb) · [HiveOS 1.54.4](https://github.com/RellikRig/RellikRig/releases/download/v1.54/rellikrig-1.54.4.tar.gz) · [Linux installer](https://github.com/RellikRig/RellikRig/releases/download/v1.54/install-linux.sh) · [SHA-256 checksums](https://github.com/RellikRig/RellikRig/releases/download/v1.54/SHA256SUMS.txt)

@@ -4,13 +4,25 @@
 
 RellikRig is a desktop and remote mining application built for everyday PCs and dedicated multi-GPU rigs. Choose your coin, choose the devices you want to mine with, and let RellikRig help you manage performance, power and pool connections.
 
-**Latest release: [RellikRig v1.54](https://github.com/RellikRig/RellikRig/releases/tag/v1.54) — Windows r10, Linux Desktop / Headless LAN r10 and HiveOS 1.54.4**
+**Latest release: [RellikRig v1.54 r1](https://github.com/RellikRig/RellikRig/releases/tag/v1.54-r1) — NEB payout hotfix for Windows, Linux Desktop / Headless LAN and HiveOS**
 
-[Download](https://github.com/RellikRig/RellikRig/releases/tag/v1.54) · [Install or update](#download-and-quick-start) · [What's new](#whats-new-in-v154) · [Release notes](CHANGELOG.md) · [Rellik.dev](https://rellik.dev)
+[Download](https://github.com/RellikRig/RellikRig/releases/tag/v1.54-r1) · [Install or update](#download-and-quick-start) · [What's new](#whats-new-in-v154) · [Release notes](CHANGELOG.md) · [Rellik.dev](https://rellik.dev)
 
 **0% developer fee for NEB and Pearl on the official Rellik Pool.** Pool fees are separate.
 
 ![RellikRig v1.54 dashboard on Linux mining NEB on an RTX 5080 and CAMO on the CPU](docs/media/v1.54/linux-desktop-dashboard-mining-r10.png)
+
+## v1.54 r1 hotfix: live NEB pool payouts
+
+The [v1.54 r1 hotfix](https://github.com/RellikRig/RellikRig/releases/tag/v1.54-r1) enables the live Rellik Pool payout currencies by default on Windows, Linux desktop, headless Linux and HiveOS.
+
+- NEB mining on Rellik Pool can be paid in NEB, PEARL, SOL, LTC, ETH, or USDT on Solana.
+- BTC payouts are not live on Rellik Pool yet. A BTC payout is rejected with a message that says so.
+- Alternate payouts use the `ASSET:address.worker` login and need the Rellik Pool TLS ports 3443 or 3445. Native NEB addresses work as before.
+- On the Linux desktop and headless dashboard, USDT (Solana) is available for the main payout and for the second pool in pool rotation.
+- HiveOS payout usage is in [HiveOS](#hiveos).
+
+This hotfix was checked offline.
 
 ## What's new in v1.54
 
@@ -112,16 +124,16 @@ The earnings calculator estimates gross rewards before fees. Actual earnings dep
 
 ## Download and quick start
 
-Download compiled packages from the [official v1.54 release](https://github.com/RellikRig/RellikRig/releases/tag/v1.54).
+Download compiled packages from the [official v1.54 r1 hotfix release](https://github.com/RellikRig/RellikRig/releases/tag/v1.54-r1).
 
 | Platform | Download | SHA-256 |
 |---|---|---|
-| Windows x64 | [Windows Setup (.exe)](https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Windows-1.54-r10-x64-Setup.exe) | `44f009bcdf42b43c6ba6f543b499c7fb5ed8ea5a114cda20e4d948690d8abc95` |
-| Linux Desktop x86-64 | [Desktop archive (.tar.gz)](https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Desktop-Linux-1.54-r10-x86_64.tar.gz) | `c7df9e1719b40b1ddc98f427c6291b9cb9c6e15517a9486b7d0fdf21f35deb52` |
-| Ubuntu / compatible Debian server amd64 | [Headless LAN (.deb)](https://github.com/RellikRig/RellikRig/releases/download/v1.54/rellikrig-headless-lan_1.54-10_amd64.deb) | `2af0e5fa8c40f95a3775726f65d6cf2b36bd0b26b57f2f2a92682e77f34e6e05` |
-| Linux server x86-64 | [Headless archive (.tar.gz)](https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Headless-Linux-1.54-r10-x86_64.tar.gz) | `62b56565c37cc4fc357b0fc8e75be6e50bad8d1f10721dbe196fc41051be4ec6` |
-| HiveOS x86-64 | [HiveOS custom miner 1.54.4 (.tar.gz)](https://github.com/RellikRig/RellikRig/releases/download/v1.54/rellikrig-1.54.4.tar.gz) | `30e2668ebbf7173dc25a335400498738ca68265daab34be38fe2e5884012d56a` |
-| Linux installer script | [install-linux.sh](https://github.com/RellikRig/RellikRig/releases/download/v1.54/install-linux.sh) | `78958aaf14630cb8515bde85e9bbd5621612aad5f08f3f5d72a60fe27001a7a5` |
+| Windows x64 | [Windows Setup (.exe)](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/RellikRig-Windows-1.54-r1-x64-Setup.exe) | `2b8d6b400cf1dc94fbd15df6a2959f5770428961c9a9bcae710cd927d49de4be` |
+| Linux Desktop x86-64 | [Desktop archive (.tar.gz)](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/RellikRig-Desktop-Linux-1.54-r1-x86_64.tar.gz) | `d472f8afceef668ac5145a83cccca35f0eea8b1b3249ae1c8bdccd71034f9834` |
+| Ubuntu / compatible Debian server amd64 | [Headless LAN (.deb)](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/rellikrig-headless-lan_1.54-11_amd64.deb) | `a48abde045d6a026ac6a813c5142976dd329fb343ac781f42802e387c29a6b24` |
+| Linux server x86-64 | [Headless archive (.tar.gz)](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/RellikRig-Headless-Linux-1.54-r1-x86_64.tar.gz) | `950c8b792084554da64915694fc56817371d58b314d5d5854127625b4fce94c2` |
+| HiveOS x86-64 | [HiveOS custom miner 1.54.4 r1 (.tar.gz)](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/rellikrig-1.54.4-r1.tar.gz) | `91f9581d3c872eeaf288e7668641953646ede1897ad0b31a323b834fbc223ab2` |
+| Linux installer script | [install-linux-1.54-r1.sh](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/install-linux-1.54-r1.sh) | `11d256ec4eb9809915a6ac13dd030598ce5dd60f992a779648a577480b389e99` |
 
 Linux requires **glibc 2.38 or newer (Ubuntu 24.04 or newer)** and **libstdc++ providing GLIBCXX_3.4.31**, plus systemd and a working NVIDIA driver for GPU mining and tuning. Available tuning and telemetry vary by GPU and driver. No new macOS package is included in v1.54.
 
@@ -132,10 +144,10 @@ Close RellikRig from the system tray before updating. Download Windows Setup, ve
 To download, check and launch it using PowerShell:
 
 ```powershell
-$file = 'RellikRig-Windows-1.54-r10-x64-Setup.exe'
-Invoke-WebRequest -Uri 'https://github.com/RellikRig/RellikRig/releases/download/v1.54/RellikRig-Windows-1.54-r10-x64-Setup.exe' -OutFile $file -ErrorAction Stop
+$file = 'RellikRig-Windows-1.54-r1-x64-Setup.exe'
+Invoke-WebRequest -Uri 'https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/RellikRig-Windows-1.54-r1-x64-Setup.exe' -OutFile $file -ErrorAction Stop
 $hash = (Get-FileHash -Path $file -Algorithm SHA256 -ErrorAction Stop).Hash
-if ($hash -ne '44f009bcdf42b43c6ba6f543b499c7fb5ed8ea5a114cda20e4d948690d8abc95') {
+if ($hash -ne '2b8d6b400cf1dc94fbd15df6a2959f5770428961c9a9bcae710cd927d49de4be') {
     throw 'RellikRig installer checksum mismatch'
 }
 Start-Process -FilePath (Join-Path $PWD.Path $file) -Wait
@@ -152,8 +164,8 @@ Run the following as your normal rig user. The official installer detects an ins
   set -eu
   script=$(mktemp)
   trap 'rm -f -- "$script"' EXIT
-  curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.54/install-linux.sh -o "$script"
-  echo "78958aaf14630cb8515bde85e9bbd5621612aad5f08f3f5d72a60fe27001a7a5  $script" | sha256sum -c -
+  curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/install-linux-1.54-r1.sh -o "$script"
+  echo "11d256ec4eb9809915a6ac13dd030598ce5dd60f992a779648a577480b389e99  $script" | sha256sum -c -
   bash "$script"
 )
 ```
@@ -163,40 +175,40 @@ To choose an edition explicitly, replace the last command inside the block with 
 **Manual Linux Desktop install:** download and verify the Desktop archive, then extract it and run its installer as your desktop user:
 
 ```bash
-echo "c7df9e1719b40b1ddc98f427c6291b9cb9c6e15517a9486b7d0fdf21f35deb52  RellikRig-Desktop-Linux-1.54-r10-x86_64.tar.gz" | sha256sum -c -
-tar -xzf RellikRig-Desktop-Linux-1.54-r10-x86_64.tar.gz
+echo "d472f8afceef668ac5145a83cccca35f0eea8b1b3249ae1c8bdccd71034f9834  RellikRig-Desktop-Linux-1.54-r1-x86_64.tar.gz" | sha256sum -c -
+tar -xzf RellikRig-Desktop-Linux-1.54-r1-x86_64.tar.gz
 cd RellikRig-Desktop-Linux-1.54-x86_64
 ./install.sh
 ```
 
-**Install Headless LAN with apt:** run the following as your normal rig user on a Debian-based system with apt. It downloads the headless DEB from the official v1.54 release, verifies its SHA-256, and only then installs it with `sudo apt install`. The block stops if the download or the checksum check fails.
+**Install Headless LAN with apt:** run the following as your normal rig user on a Debian-based system with apt. It downloads the headless DEB from the official v1.54 r1 release, verifies its SHA-256, and only then installs it with `sudo apt install`. The Debian version 1.54-11 upgrades over 1.54-10. The block stops if the download or the checksum check fails.
 
 ```bash
 (
   set -eu
-  deb=rellikrig-headless-lan_1.54-10_amd64.deb
-  curl -fL --proto '=https' --proto-redir '=https' -o "$deb" "https://github.com/RellikRig/RellikRig/releases/download/v1.54/$deb"
-  echo "2af0e5fa8c40f95a3775726f65d6cf2b36bd0b26b57f2f2a92682e77f34e6e05  $deb" | sha256sum -c -
+  deb=rellikrig-headless-lan_1.54-11_amd64.deb
+  curl -fL --proto '=https' --proto-redir '=https' -o "$deb" "https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/$deb"
+  echo "a48abde045d6a026ac6a813c5142976dd329fb343ac781f42802e387c29a6b24  $deb" | sha256sum -c -
   sudo apt install "./$deb"
 )
 ```
 
-**Or install Headless LAN with the Linux installer:** this downloads and verifies the approved `install-linux.sh`, then runs it with the `headless` argument, which downloads the same headless DEB, verifies it, and installs it with apt. A copy of `install-linux.sh` is also in this repository at [`install/install-linux.sh`](install/install-linux.sh).
+**Or install Headless LAN with the Linux installer:** this downloads and verifies `install-linux-1.54-r1.sh`, then runs it with the `headless` argument, which downloads the same headless DEB, verifies it, and installs it with apt. A copy of `install-linux.sh` is also in this repository at [`install/install-linux.sh`](install/install-linux.sh).
 
 ```bash
 (
   set -eu
   script=$(mktemp)
   trap 'rm -f -- "$script"' EXIT
-  curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.54/install-linux.sh -o "$script"
-  echo "78958aaf14630cb8515bde85e9bbd5621612aad5f08f3f5d72a60fe27001a7a5  $script" | sha256sum -c -
+  curl -fsSL https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/install-linux-1.54-r1.sh -o "$script"
+  echo "11d256ec4eb9809915a6ac13dd030598ce5dd60f992a779648a577480b389e99  $script" | sha256sum -c -
   bash "$script" headless
 )
 ```
 
 ### HiveOS
 
-1. Download [`rellikrig-1.54.4.tar.gz`](https://github.com/RellikRig/RellikRig/releases/download/v1.54/rellikrig-1.54.4.tar.gz) and check it with `echo "30e2668ebbf7173dc25a335400498738ca68265daab34be38fe2e5884012d56a  rellikrig-1.54.4.tar.gz" | sha256sum -c -`.
+1. Download [`rellikrig-1.54.4-r1.tar.gz`](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/rellikrig-1.54.4-r1.tar.gz) and check it with `echo "91f9581d3c872eeaf288e7668641953646ede1897ad0b31a323b834fbc223ab2  rellikrig-1.54.4-r1.tar.gz" | sha256sum -c -`. The matching checksum sidecar is [`rellikrig-1.54.4-r1.tar.gz.sha256`](https://github.com/RellikRig/RellikRig/releases/download/v1.54-r1/rellikrig-1.54.4-r1.tar.gz.sha256). The README inside the HiveOS package still names the earlier file `rellikrig-1.54.4.tar.gz.sha256`; use the command above instead.
 2. As the rig user, extract the archive into `/hive/miners/custom`.
 3. Create a flight sheet with **Custom miner** named `rellikrig`, and leave **Installation URL** empty for a local install.
 4. Set the wallet and worker template to `%WAL%.%WORKER_NAME%`, password `x`, and the pool URL for the coin:
@@ -208,6 +220,18 @@ cd RellikRig-Desktop-Linux-1.54-x86_64
 | CAMO | `stratum+ssl://camo.rellik.dev:4242` | `--threads 4` |
 
 By default, each HiveOS installation runs one algorithm at a time, with the optional combined NEB and CAMO mode described below. HiveOS keeps control of clocks and fans. Allow at least 2.5 GiB of free RAM for CAMO.
+
+NEB payout currency: a NEB flight sheet can be paid in NEB, PEARL, SOL, LTC, ETH or USDT on Solana. BTC payouts are not live on Rellik Pool yet and are rejected with a message. Put the payout address in the wallet template, with `.worker` if wanted, and prefix it with the payout currency:
+
+```
+PEARL:YOUR_PEARL_ADDRESS.WORKER
+SOL:YOUR_SOLANA_ADDRESS.WORKER
+USDT:YOUR_SOLANA_ADDRESS.WORKER
+LTC:YOUR_LITECOIN_ADDRESS.WORKER
+ETH:YOUR_ETHEREUM_ADDRESS.WORKER
+```
+
+A PEARL, LTC or ETH address without a prefix is detected from its format. A bare Solana address can be SOL or USDT, so select one in Extra config, for example `--neb-payout-asset USDT`. `--neb-payout-asset` accepts `NEB`, `PEARL`, `SOL`, `LTC`, `ETH` or `USDT`, and it must agree with a prefix in the template. An empty `--neb-payout-asset` is rejected. Alternate payouts need the Rellik Pool TLS endpoints `stratum+ssl://neb.rellik.dev:3445` or `stratum+ssl://neb.rellik.dev:3443`. Native NEB flight sheets are unchanged. The same wallet rules apply to the optional combined NEB and CAMO mode, which keeps its separate CAMO address.
 
 Optional combined NEB and CAMO: on a NEB HiveOS flight sheet, put `--camo-wallet YOUR_CAMO_ADDRESS` in Extra config to mine NEB on the GPUs and CAMO on the CPU at the same time, each to its own wallet. Optional `--camo-threads`, `--camo-pool`, and `--camo-api-port` set the CAMO thread count, pool, and stats port. If `--camo-threads` is omitted, CAMO uses the available logical CPUs minus 2, or 1 CPU when 2 or fewer are available. The default combined CAMO pool is `stratum+ssl://camo.rellik.dev:4242`, matching CAMO-only mode. Existing single-coin NEB, Pearl, and CAMO flight sheets are unchanged.
 
@@ -231,7 +255,7 @@ The headless edition runs mining and the web dashboard on the rig. Manage it fro
    ssh rig@192.168.1.50
    ```
 
-3. For NVIDIA GPU mining, check that `nvidia-smi` lists your cards. Install the headless package in the SSH session with `sudo apt install ./rellikrig-headless-lan_1.54-10_amd64.deb`, or run the Linux installation block above with `bash "$script" headless` as its final command.
+3. For NVIDIA GPU mining, check that `nvidia-smi` lists your cards. Install the headless package in the SSH session with `sudo apt install ./rellikrig-headless-lan_1.54-11_amd64.deb`, or run the Linux installation block above with `bash "$script" headless` as its final command.
 4. Follow the printed setup instructions. If a fresh install asks for a particular account and address, run the command below as the rig user. Skip this if the service is already configured and active.
 
    ```bash
@@ -281,6 +305,7 @@ NOCK availability depends on compatible pool work. Mining may fall back to Pearl
 ## Compatibility, testing and known limitations
 
 - The public v1.54 CUDA packages cover RTX 20, 30, 40 and 50 series with optimized paths for selected cards and fallback paths for other supported models. This is architecture coverage; individual card and driver combinations still need qualification.
+- The v1.54 r1 NEB payout hotfix was checked offline.
 - v1.54-r10 was checked with a Windows upgrade and live check, Linux desktop live mining, a headless apt upgrade with live mining, and offline HiveOS package checks. Settings, wallets and saved clock profiles were preserved in the upgrade checks. HiveOS was not installed on a live rig.
 - Earlier Windows CUDA 716 / GPU reset faults seen under v1.53 and a v1.54 test build remain unresolved.
 - CPU temperature and power readings depend on available sensors. Where supported, CPU thermal protection can pause work when the processor gets too hot. On Windows, a compatible local HWiNFO sensor feed can provide readings; confirm that temperature is displayed before relying on a cutoff.
